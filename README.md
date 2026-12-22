@@ -23,6 +23,12 @@ chambtai-sys/GitHub-CLI  ★1  🍴0
 Language: Python   Open issues: 0   Default branch: main
 ```
 
+## Trailer
+
+[![Watch the trailer](docs/trailer-poster.jpg)](docs/trailer.mp4)
+
+*Click the poster to watch — 29 seconds — rescue #9, GitHub in your terminal. Peace, Jules.*
+
 ## Features
 
 - 📦 `repo list [username]` — list repositories (yours with a token, or anyone's public ones)
