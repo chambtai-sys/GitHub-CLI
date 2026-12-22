@@ -15,7 +15,7 @@ over email to pawops@muse.ai, coordinated by Musei 🦾.
   friendly errors for 401 / rate-limit / 404.
 - 17 unit tests (no network), CI on Python 3.10 / 3.12 / 3.13.
 - MIT license added (the repo had none), committed `__pycache__` removed,
-  wiki published (Home / Getting Started / Commands / FAQ).
+  wiki published (Home / Getting Started / FAQ; Commands reference in docs/wiki/).
 
 ## 1.0 — 2025-11-17 · by Jules
 

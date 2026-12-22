@@ -70,8 +70,9 @@ cd GitHub-CLI
 python gh.py --help
 ```
 
-Or grab `github-cli-v2.0.0.zip` from the
-[latest release](https://github.com/chambtai-sys/GitHub-CLI/releases/latest).
+Or download the source archive from the
+[latest release](https://github.com/chambtai-sys/GitHub-CLI/releases/latest)
+(v2.0.0).
 
 ## Honest limits
 
@@ -95,7 +96,7 @@ Python 3.10, 3.12 and 3.13.
 
 [Home](https://github.com/chambtai-sys/GitHub-CLI/wiki) ·
 [Getting Started](https://github.com/chambtai-sys/GitHub-CLI/wiki/Getting-Started) ·
-[Commands](https://github.com/chambtai-sys/GitHub-CLI/wiki/Commands) ·
+[Commands reference](docs/wiki/Commands.md) ·
 [FAQ](https://github.com/chambtai-sys/GitHub-CLI/wiki/FAQ)
 
 ## License
