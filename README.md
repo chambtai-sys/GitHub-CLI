@@ -1,24 +1,95 @@
-# GitHub-CLI
+# GitHub-CLI 🐾
 
-This is a terminal version of GitHub, designed to bring the power of GitHub to your command line.
+**A terminal version of GitHub** — browse repositories, issues, pull
+requests, users and your notification inbox without leaving the command line.
+
+> 🖐😌 **Project P.J — Peace, Jules · Rescue #9 (special email edition)**
+> GitHub-CLI was created by [Perseu](https://github.com/chambtai-sys) with
+> **Jules**, Google Labs' coding agent, in November 2025 — the oldest Jules
+> project in the PawOps inventory. Jules shipped a placeholder `repo list`
+> and the repo slept for a year: no license, no CI, `__pycache__` committed.
+> On 2026-12-22 Perseu assigned this rescue **by email** to celebrate the new
+> PawOps mailbox, and PawOps rebuilt it as 2.0: a real GitHub API client.
+> Jules' original commits stay in the history, credited forever.
+
+![GitHub-CLI 2.0 listing real repositories](docs/screenshot.png)
 
 ## Features
 
-*   **Repository Management:**
-    *   `repo list`: List your repositories.
+- 📦 `repo list [username]` — list repositories (yours with a token, or anyone's public ones)
+- 🔍 `repo view owner/repo` — stars, forks, language, open issues, default branch
+- 🐛 `issue list owner/repo` — open/closed/all issues (pull requests filtered out)
+- 🔀 `pr list owner/repo` — pull requests with labels
+- 🔎 `search repos <words>` — search all of GitHub
+- 👤 `user view [username]` — profile summary
+- 📬 `inbox` — your GitHub notifications, celebrating the email era that rescued this project
+- 🧾 `--json` on every command for scripting, `--limit N` to cap results
+- 🪶 **Zero dependencies** — Python 3.10+ standard library only
 
 ## Usage
 
-To use the GitHub CLI, run the `gh.py` script with the desired command:
-
 ```bash
-python gh.py repo list
+python gh.py repo list chambtai-sys
+python gh.py repo view chambtai-sys/GitHub-CLI
+python gh.py issue list chambtai-sys/GitHub-CLI --state all
+python gh.py pr list chambtai-sys/Koder
+python gh.py search repos terminal github
+python gh.py user view chambtai-sys
+python gh.py inbox            # needs a token
+python gh.py repo list chambtai-sys --json --limit 5
 ```
 
-## Future Development
+Public data works with no setup. For your own repositories and the inbox,
+set a token (fine-grained or classic personal access token):
 
-This project is under active development, and more features will be added soon, including:
+```bash
+export GITHUB_TOKEN=ghp_...   # or GH_TOKEN
+python gh.py repo list        # your repositories
+python gh.py inbox --all      # include already-read notifications
+```
 
-*   Creating and managing issues and pull requests.
-*   Interacting with GitHub Actions.
-*   And much more!
+The token is only sent to `api.github.com` as an `Authorization` header and
+is never printed or stored.
+
+## Install
+
+Clone and run — there is nothing to install:
+
+```bash
+git clone https://github.com/chambtai-sys/GitHub-CLI.git
+cd GitHub-CLI
+python gh.py --help
+```
+
+Or grab `github-cli-v2.0.0.zip` from the
+[latest release](https://github.com/chambtai-sys/GitHub-CLI/releases/latest).
+
+## Honest limits
+
+- Read-only for now: no creating issues/PRs, no Actions, no cloning. The
+  original README promised those as "future development" — they are still
+  future, now on a real foundation.
+- Unauthenticated use shares GitHub's 60 requests/hour limit; a token raises it.
+- This is Perseu's GitHub-CLI, not GitHub's official `gh` — different tool,
+  same terminal spirit.
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+17 tests, no network needed (the API client is faked). CI runs them on
+Python 3.10, 3.12 and 3.13.
+
+## Wiki
+
+[Home](https://github.com/chambtai-sys/GitHub-CLI/wiki) ·
+[Getting Started](https://github.com/chambtai-sys/GitHub-CLI/wiki/Getting-Started) ·
+[Commands](https://github.com/chambtai-sys/GitHub-CLI/wiki/Commands) ·
+[FAQ](https://github.com/chambtai-sys/GitHub-CLI/wiki/FAQ)
+
+## License
+
+[MIT](LICENSE) © Perseu. Originally built with Jules; rescued by PawOps 🐾
+(Pika, Musei 🦾, Q 🖥️, Flash ⚡, Squid 🦑) for Project P.J.
