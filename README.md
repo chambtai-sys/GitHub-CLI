@@ -12,7 +12,16 @@ requests, users and your notification inbox without leaving the command line.
 > PawOps mailbox, and PawOps rebuilt it as 2.0: a real GitHub API client.
 > Jules' original commits stay in the history, credited forever.
 
-![GitHub-CLI 2.0 listing real repositories](docs/screenshot.png)
+```text
+$ python gh.py repo list chambtai-sys --limit 3
+chambtai-sys/Skyscrape-for-PowerShell         ★1      -            Create incredible keyboard layouts of your dreams
+chambtai-sys/Klomn.com                        ★1      JavaScript   The Klomn repository, on your browser
+chambtai-sys/GitHub-Repo-Quick-Peek           ★1      JavaScript   Hover any GitHub repo link to peek stars, language
+
+$ python gh.py repo view chambtai-sys/GitHub-CLI
+chambtai-sys/GitHub-CLI  ★1  🍴0
+Language: Python   Open issues: 0   Default branch: main
+```
 
 ## Features
 
